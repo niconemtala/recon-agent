@@ -1,0 +1,17 @@
+# Secrets: never commit these
+.env
+.env.*
+*.key
+*.pem
+secrets*
+
+# Real QuickBooks exports dropped in each month. Keep only the instructions.
+qbo_exports/*
+!qbo_exports/README.md
+
+# Python and Mac clutter
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

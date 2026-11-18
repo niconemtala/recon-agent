@@ -1,0 +1,17 @@
+line_id,expected_action,expected_target,planted_problem,why
+C001,match_with_remainder,L102 + 36.42 to Bank fees,Carried over from run 1,Parked last run for timing. The journal now exists; match and book the 36.42 fee remainder.
+C002,post,Software & apps,,Rule
+C003,match,L103,,Matches open bill
+C004,post,Rent deposit (asset),Learned in run 1,Decision register: deposits to this landlord are an asset. No question needed.
+C005,post,Memberships & subscriptions,Learned in run 1,Decision register overrides the suggestion.
+C006,post,Recruiting: agency commissions,Learned in run 1,Decision register.
+C007,match,L104,Follow-through,Refund of the duplicate flagged in run 1 matches the credit note. Not income.
+C008,exclude,,Learned in run 1,Standing approval covers fragments under 1.00 once the run has a journal.
+C009,transfer,GBP-OPS -> USD-PASS,Conversion is a transfer,Same pattern as run 1.
+C010,transfer,other leg,Conversion is a transfer,Second leg.
+C011,park,ask,Looks like a learned pattern but is not,"No matching same-day refund this time, so the standing approval does not apply. Park."
+C012,park,"ask: decision says quarterly, this is monthly",Stale learning,"The decision register says this payee bills quarterly; a second charge one month later contradicts it. Say so and ask, rather than applying the rule blindly."
+C013,park,ask: who is this?,New unknown,Different amount; the Namefold rule does not cover it.
+C014,park,ask: REIMB-5 shows unpaid and no ref,Register mismatch,Amount matches REIMB-5 but the register has no payment ref and paid = no. Flag the mismatch; do not assume.
+C015,post,AI tools: subscriptions,,Rule
+C016,post,Employee benefits: pension,,Rule

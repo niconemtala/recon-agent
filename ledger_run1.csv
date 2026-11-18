@@ -1,0 +1,7 @@
+entry_id,date,type,account,currency,amount,counterparty,memo,ref
+L001,2026-10-01,bill,Accounts payable,GBP,2370.00,Harbour Offices,"October licence, Office 4",INV-HO-18461
+L002,2026-10-28,journal,GBP-OPS,GBP,-16509.22,UK Payroll Bureau,"October UK payroll, net pay",JE-UK-10
+L003,2026-10-15,journal,Payroll clearing,USD,-10241.67,PayrollCo,"US payroll 1-15 Oct expense split, credit clearing",JE-US-19
+L004,2026-10-13,journal,GBP-OPS,GBP,-7760.27,PayrollCo,"Relief of clearing for US payroll 1-15 Oct (USD 10,241.67)",JE-US-19R
+L005,2026-10-20,bill,Accounts payable,USD,5339.40,ContractorPay,October contractor invoices,INV-CP-0931
+L006,2026-10-09,bill,Accounts payable,GBP,480.00,Relaywire,Annual plan,INV-2207

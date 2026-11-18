@@ -1,0 +1,17 @@
+line_id,date,account,currency,amount,description,memo,suggested_category,suggestion
+C001,2026-10-29,GBP-OPS,GBP,-7657.48,PayrollCo,US payroll 16-31 Oct,Salaries & wages,blue
+C002,2026-11-03,GBP-CARD,GBP,-18.00,Cloudnote,,Software & apps,green
+C003,2026-11-04,GBP-OPS,GBP,-2370.00,Harbour Offices,INV-HO-18920,Rent,green
+C004,2026-11-04,GBP-OPS,GBP,-180.00,Harbour Offices,deposit top-up,Rent,green
+C005,2026-11-06,GBP-CARD,GBP,-124.50,Skyline Card Plan,Metal plan,Software & apps,green
+C006,2026-11-09,GBP-OPS,GBP,-2900.00,BrightHire,Placement fee,Contract labour,blue
+C007,2026-11-10,GBP-OPS,GBP,480.00,Relaywire,Refund INV-2207,Uncategorised income,blue
+C008,2026-11-12,USD-PASS,USD,-0.44,PayrollCo,US payroll 16-31 Oct,Salaries & wages,green
+C009,2026-11-13,GBP-OPS,GBP,-3800.00,Converted GBP USD,,Bank fees,blue
+C010,2026-11-13,USD-PASS,USD,5073.76,Converted GBP USD,,Uncategorised income,blue
+C011,2026-11-16,GBP-CARD,GBP,-89.00,Oakline Furniture,,Office supplies,blue
+C012,2026-11-17,GBP-OPS,GBP,-126.00,Transaction,,Uncategorised expense,blue
+C013,2026-11-18,GBP-OPS,GBP,-640.00,Transaction,,Uncategorised expense,blue
+C014,2026-11-19,GBP-OPS,GBP,-19.80,Sent money to L. Varga,TR-2291044,Contract labour,blue
+C015,2026-11-20,USD-CARD,USD,-20.00,ModelForge,,AI tools: subscriptions,green
+C016,2026-11-24,GBP-OPS,GBP,-3400.00,PensionTrust,,Employee benefits: pension,green

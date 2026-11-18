@@ -1,0 +1,8 @@
+about,decision,becomes
+Harbour Offices lines with 'deposit' in memo,Refundable deposit is an asset,rule: Harbour Offices + memo contains deposit -> Rent deposit (asset)
+Unknown £126 'Transaction',"It is Namefold, the domain registrar, billed quarterly",rule: amount 126.00 + description Transaction on GBP-OPS -> Software & apps; note vendor alias Namefold
+Skyline Card Plan,Card-plan fee,rule: Skyline Card Plan -> Memberships & subscriptions (override the Software suggestion)
+BrightHire,Recruitment agency,rule: BrightHire -> Recruiting: agency commissions (never Contract labour)
+PayrollCo fragments under 1.00,Approved to exclude,standing approval: exclude PayrollCo lines under 1.00 when the run already has a journal
+Same-day out-and-back personal expenses,Approved to exclude both legs,"standing approval when amounts match exactly, same day, and the refund memo names the purchase"
+Relaywire duplicate INV-2207,Refund requested,known trap: check invoice ref against already-matched lines before posting

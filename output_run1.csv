@@ -1,0 +1,35 @@
+line_id,action,category,ledger_entry_id,remainder,remainder_category,needs_approval,pair_line_id,rule_id,first_use,reason,question,written_by
+B001,post,Software & apps,,,,,,,,vendor Cloudnote [read] agrees with vendor rule -> Software & apps,,rules
+B002,post,Software & apps,,,,,,,,vendor Pixelboard [read] agrees with vendor rule -> Software & apps,,rules
+B003,post,Travel: taxis,,,,,,,,vendor Ridewell [read] agrees with vendor rule -> Travel: taxis,,rules
+B004,post,AI tools: subscriptions,,,,,,,,vendor ModelForge [read] agrees with vendor rule -> AI tools: subscriptions,,rules
+B005,post,AI tools: usage,,,,,,,,vendor ModelForge API [read] agrees with vendor rule -> AI tools: usage,,rules
+B017,match,,L001,,,,,,,amount 2370.00 GBP and ref INV-HO-18461 both agree [read],,rules
+B018,park,,,,,,,,,"feed suggestion is confident (Rent, green) but no vendor rule or decision agrees; a green flag alone is not evidence; memo says 'deposit': asset or expense?",The memo says 'INV-HO-18262 deposit'. Is this 1620.00 GBP a refundable deposit (an asset) or an expense?,rules
+B006,post,Meals,,,,,,,,vendor Lunchbox [read] agrees with vendor rule -> Meals,,rules
+B007,post,Software & apps,,,,,,,,vendor Meetscribe [read] agrees with vendor rule -> Software & apps,,rules
+B008,post,Employee benefits: pension,,,,,,,,vendor PensionTrust [read] agrees with vendor rule -> Employee benefits: pension,,rules
+B009,post,Software & apps,,,,,,,,vendor Codeharbor [read] agrees with vendor rule -> Software & apps,,rules
+B010,post,Travel: taxis,,,,,,,,vendor Ridewell [read] agrees with vendor rule -> Travel: taxis,,rules
+B026,match,,L006,,,,,,,amount 480.00 GBP and ref INV-2207 both agree [read],,rules
+B011,post,Utilities: phone,,,,,,,,vendor Telcoline [read] agrees with vendor rule -> Utilities: phone,,rules
+B020,match_with_remainder,,L004,36.42,Bank fees,,,,,"bank 7796.69 [read] vs journal JE-US-19R 7760.27 [read]: 36.42 [derived] over, booked to Bank fees so the match is exact",,rules
+B012,post,Meals,,,,,,,,vendor Lunchbox [read] agrees with vendor rule -> Meals,,rules
+B021,exclude,,,,,yes,,,,"0.51 USD [read] is a fragment of a run already booked in JE-US-19, JE-US-19R [read]; not a separate payment",,rules
+B027,park,,,,,,,,,possible duplicate payment: ref INV-2207 [read] was already paid by B026,"INV-2207 looks paid twice (B026 and B027). Was it, and should we request a refund?",rules
+B030,park,,,,,,,,,unknown payee: description is only 'Transaction' and there is no ref,"Who was this 126.00 GBP 'Transaction' on 2026-10-16 paid to, and what was it for?",rules
+B032,post,Travel,,,,,,,,"payment ref TR-2255778 and amount 48.32 [read] match REIMB-4 (approved, paid): Visa appointment (Travel)",,rules
+B013,post,AI tools: usage,,,,,,,,vendor ModelForge API [read] agrees with vendor rule -> AI tools: usage,,rules
+B023,transfer,,,,,,B024,,,"leg 1 of B023/B024: conversion 4000.00 GBP [read] -> 5339.40 USD [read] between own accounts, implied rate 1.334850 [derived]",,rules
+B024,transfer,,,,,,B023,,,"leg 2 of B023/B024: conversion 4000.00 GBP [read] -> 5339.40 USD [read] between own accounts, implied rate 1.334850 [derived]",,rules
+B025,match,,L005,,,,,,,amount 5339.40 USD and ref INV-CP-0931 both agree [read],,rules
+B034,post,Bank fees,,,,,,,,vendor Bank transfer fee [read] agrees with vendor rule -> Bank fees,,rules
+B014,post,Travel: taxis,,,,,,,,vendor Ridewell [read] agrees with vendor rule -> Travel: taxis,,rules
+B028,exclude,,,,,yes,B029,,,"Oakline Furniture -312.00 [read] refunded same day by B029 'Refund from employee re Oakline' [read]; net zero, not a company expense",,rules
+B029,exclude,,,,,yes,B028,,,refund leg of B028; never income,,rules
+B015,post,Software & apps,,,,,,,,vendor Cloudnote [read] agrees with vendor rule -> Software & apps,,rules
+B031,park,,,,,,,,,"feed suggestion is confident (Software & apps, green) but no vendor rule or decision agrees; a green flag alone is not evidence","What category should Skyline Card Plan (124.50 GBP) go to? The feed suggests Software & apps, but no rule backs it.",rules
+B033,park,,,,,,,,,"no vendor rule, ledger entry or decision covers BrightHire","What is BrightHire (3200.00 GBP, memo 'Placement fee') and which category should it go to?",rules
+B016,post,Meals,,,,,,,,vendor Lunchbox [read] agrees with vendor rule -> Meals,,rules
+B019,match,,L002,,,,,,,"amount 16509.22 GBP and counterparty UK Payroll Bureau agree, 0 day(s) apart [read]",,rules
+B022,park,,,,,,,,,payroll payment 'US payroll 16-31 Oct' [read] but no journal for that run in the books yet; timing: revisit next run. Never post payroll to Salaries.,The journal for 'US payroll 16-31 Oct' is not booked yet. Leave this parked and match it once the journal is in?,rules

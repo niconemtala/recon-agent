@@ -1,0 +1,35 @@
+line_id,date,account,currency,amount,description,memo,suggested_category,suggestion
+B001,2026-10-01,GBP-CARD,GBP,-18.00,Cloudnote,,Software & apps,green
+B002,2026-10-02,USD-CARD,USD,-32.00,Pixelboard,,Software & apps,green
+B003,2026-10-02,GBP-CARD,GBP,-14.60,Ridewell,,Travel: taxis,green
+B004,2026-10-03,USD-CARD,USD,-20.00,ModelForge,,AI tools: subscriptions,green
+B005,2026-10-05,USD-CARD,USD,-61.37,ModelForge API,,AI tools: usage,green
+B017,2026-10-05,GBP-OPS,GBP,-2370.00,Harbour Offices,INV-HO-18461,Rent,green
+B018,2026-10-05,GBP-OPS,GBP,-1620.00,Harbour Offices,INV-HO-18262 deposit,Rent,green
+B006,2026-10-06,GBP-CARD,GBP,-9.75,Lunchbox,,Meals,green
+B007,2026-10-07,GBP-CARD,GBP,-45.00,Meetscribe,,Software & apps,green
+B008,2026-10-08,GBP-OPS,GBP,-3400.00,PensionTrust,,Employee benefits: pension,green
+B009,2026-10-09,USD-CARD,USD,-19.00,Codeharbor,,Software & apps,green
+B010,2026-10-12,GBP-CARD,GBP,-22.30,Ridewell,,Travel: taxis,green
+B026,2026-10-12,GBP-OPS,GBP,-480.00,Relaywire,INV-2207,Software & apps,green
+B011,2026-10-13,GBP-OPS,GBP,-38.00,Telcoline,,Utilities: phone,green
+B020,2026-10-13,GBP-OPS,GBP,-7796.69,PayrollCo,US payroll 1-15 Oct,Salaries & wages,blue
+B012,2026-10-14,GBP-CARD,GBP,-12.40,Lunchbox,,Meals,green
+B021,2026-10-14,USD-PASS,USD,-0.51,PayrollCo,US payroll 1-15 Oct,Salaries & wages,green
+B027,2026-10-15,GBP-OPS,GBP,-480.00,Relaywire,INV-2207,Software & apps,green
+B030,2026-10-16,GBP-OPS,GBP,-126.00,Transaction,,Uncategorised expense,blue
+B032,2026-10-16,GBP-OPS,GBP,-48.32,Sent money to M. Okafor,TR-2255778,Contract labour,blue
+B013,2026-10-19,USD-CARD,USD,-44.12,ModelForge API,,AI tools: usage,green
+B023,2026-10-20,GBP-OPS,GBP,-4000.00,Converted GBP USD,,Bank fees,blue
+B024,2026-10-20,USD-PASS,USD,5339.40,Converted GBP USD,,Uncategorised income,blue
+B025,2026-10-20,USD-PASS,USD,-5339.40,ContractorPay,INV-CP-0931,Contract labour,green
+B034,2026-10-20,GBP-OPS,GBP,-4.10,Bank transfer fee,Conversion fee,Bank fees,green
+B014,2026-10-21,GBP-CARD,GBP,-16.90,Ridewell,,Travel: taxis,green
+B028,2026-10-22,GBP-CARD,GBP,-312.00,Oakline Furniture,,Office supplies,blue
+B029,2026-10-22,GBP-CARD,GBP,312.00,Card top-up,Refund from employee re Oakline,Uncategorised income,blue
+B015,2026-10-23,GBP-CARD,GBP,-18.00,Cloudnote,,Software & apps,green
+B031,2026-10-24,GBP-CARD,GBP,-124.50,Skyline Card Plan,Metal plan,Software & apps,green
+B033,2026-10-26,GBP-OPS,GBP,-3200.00,BrightHire,Placement fee,Contract labour,blue
+B016,2026-10-27,GBP-CARD,GBP,-11.20,Lunchbox,,Meals,green
+B019,2026-10-28,GBP-OPS,GBP,-16509.22,UK Payroll Bureau,Oct payroll,Salaries & wages,green
+B022,2026-10-29,GBP-OPS,GBP,-7657.48,PayrollCo,US payroll 16-31 Oct,Salaries & wages,blue

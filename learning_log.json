@@ -1,0 +1,341 @@
+{
+  "decision_register": [
+    {
+      "id": "DR-1.1",
+      "about": "Harbour Offices lines with 'deposit' in memo",
+      "human_said": "Refundable deposit is an asset",
+      "becomes": "rule: Harbour Offices + memo contains deposit -> Rent deposit (asset)",
+      "learned_after_run": 1,
+      "learned_on": "2026-11-13",
+      "match": {
+        "description": "Harbour Offices",
+        "memo_contains": "deposit"
+      },
+      "category": "Rent deposit (asset)",
+      "note": "",
+      "alias": "",
+      "cadence": "",
+      "seen": [
+        {
+          "line_id": "B018",
+          "date": "2026-10-05",
+          "run": 1,
+          "applied": false
+        },
+        {
+          "line_id": "C004",
+          "date": "2026-11-04",
+          "run": 2,
+          "applied": true
+        }
+      ]
+    },
+    {
+      "id": "DR-1.2",
+      "about": "Unknown \u00a3126 'Transaction'",
+      "human_said": "It is Namefold, the domain registrar, billed quarterly",
+      "becomes": "rule: amount 126.00 + description Transaction on GBP-OPS -> Software & apps; note vendor alias Namefold",
+      "learned_after_run": 1,
+      "learned_on": "2026-11-13",
+      "match": {
+        "amount": "126.00",
+        "account": "GBP-OPS",
+        "description": "Transaction"
+      },
+      "category": "Software & apps",
+      "note": "",
+      "alias": "Namefold",
+      "cadence": "quarterly",
+      "seen": [
+        {
+          "line_id": "B030",
+          "date": "2026-10-16",
+          "run": 1,
+          "applied": false
+        }
+      ]
+    },
+    {
+      "id": "DR-1.3",
+      "about": "Skyline Card Plan",
+      "human_said": "Card-plan fee",
+      "becomes": "rule: Skyline Card Plan -> Memberships & subscriptions (override the Software suggestion)",
+      "learned_after_run": 1,
+      "learned_on": "2026-11-13",
+      "match": {
+        "description": "Skyline Card Plan"
+      },
+      "category": "Memberships & subscriptions",
+      "note": "override the Software suggestion",
+      "alias": "",
+      "cadence": "",
+      "seen": [
+        {
+          "line_id": "B031",
+          "date": "2026-10-24",
+          "run": 1,
+          "applied": false
+        },
+        {
+          "line_id": "C005",
+          "date": "2026-11-06",
+          "run": 2,
+          "applied": true
+        }
+      ]
+    },
+    {
+      "id": "DR-1.4",
+      "about": "BrightHire",
+      "human_said": "Recruitment agency",
+      "becomes": "rule: BrightHire -> Recruiting: agency commissions (never Contract labour)",
+      "learned_after_run": 1,
+      "learned_on": "2026-11-13",
+      "match": {
+        "description": "BrightHire"
+      },
+      "category": "Recruiting: agency commissions",
+      "note": "never Contract labour",
+      "alias": "",
+      "cadence": "",
+      "seen": [
+        {
+          "line_id": "B033",
+          "date": "2026-10-26",
+          "run": 1,
+          "applied": false
+        },
+        {
+          "line_id": "C006",
+          "date": "2026-11-09",
+          "run": 2,
+          "applied": true
+        }
+      ]
+    }
+  ],
+  "standing_approvals": [
+    {
+      "id": "SA-1.1",
+      "about": "PayrollCo fragments under 1.00",
+      "human_said": "Approved to exclude",
+      "becomes": "standing approval: exclude PayrollCo lines under 1.00 when the run already has a journal",
+      "learned_after_run": 1,
+      "learned_on": "2026-11-13",
+      "check": "payroll_fragment",
+      "vendor": "PayrollCo",
+      "limit": "1.00"
+    },
+    {
+      "id": "SA-1.2",
+      "about": "Same-day out-and-back personal expenses",
+      "human_said": "Approved to exclude both legs",
+      "becomes": "standing approval when amounts match exactly, same day, and the refund memo names the purchase",
+      "learned_after_run": 1,
+      "learned_on": "2026-11-13",
+      "check": "same_day_out_and_back"
+    }
+  ],
+  "known_traps": [
+    {
+      "id": "KT-1.1",
+      "about": "Relaywire duplicate INV-2207",
+      "human_said": "Refund requested",
+      "becomes": "known trap: check invoice ref against already-matched lines before posting",
+      "learned_after_run": 1,
+      "learned_on": "2026-11-13",
+      "check": "duplicate_ref"
+    }
+  ],
+  "scorecard": [
+    {
+      "run": 1,
+      "mode": "change",
+      "date": "2026-11-13",
+      "lines": 34,
+      "posted": 18,
+      "matched": 5,
+      "transfer_legs": 2,
+      "excluded": 3,
+      "parked": 6,
+      "questions_asked": 6,
+      "repeat_questions": 0,
+      "answered_from_memory": 0,
+      "stale_flags": 0,
+      "approvals_requested": 3,
+      "actions_applied": 24,
+      "delta_checks_passed": 24,
+      "stopped": false,
+      "accuracy": "34/34",
+      "inputs": {
+        "bank": "bank_feed_run1.csv",
+        "ledger": [
+          "ledger_run1.csv"
+        ]
+      }
+    },
+    {
+      "run": 2,
+      "mode": "change",
+      "date": "2026-11-13",
+      "lines": 16,
+      "posted": 6,
+      "matched": 3,
+      "transfer_legs": 2,
+      "excluded": 1,
+      "parked": 4,
+      "questions_asked": 4,
+      "repeat_questions": 0,
+      "answered_from_memory": 4,
+      "stale_flags": 1,
+      "approvals_requested": 0,
+      "actions_applied": 11,
+      "delta_checks_passed": 11,
+      "stopped": false,
+      "accuracy": "16/16",
+      "inputs": {
+        "bank": "bank_feed_run2.csv",
+        "ledger": [
+          "ledger_run1.csv",
+          "ledger_run2_additions.csv"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "run": 1,
+      "line_id": "B018",
+      "date": "2026-10-05",
+      "description": "Harbour Offices",
+      "amount": "-1620.00",
+      "memo": "INV-HO-18262 deposit",
+      "kind": "deposit",
+      "question": "The memo says 'INV-HO-18262 deposit'. Is this 1620.00 GBP a refundable deposit (an asset) or an expense?"
+    },
+    {
+      "run": 1,
+      "line_id": "B027",
+      "date": "2026-10-15",
+      "description": "Relaywire",
+      "amount": "-480.00",
+      "memo": "INV-2207",
+      "kind": "duplicate",
+      "question": "INV-2207 looks paid twice (B026 and B027). Was it, and should we request a refund?"
+    },
+    {
+      "run": 1,
+      "line_id": "B030",
+      "date": "2026-10-16",
+      "description": "Transaction",
+      "amount": "-126.00",
+      "memo": "",
+      "kind": "unknown_payee",
+      "question": "Who was this 126.00 GBP 'Transaction' on 2026-10-16 paid to, and what was it for?"
+    },
+    {
+      "run": 1,
+      "line_id": "B031",
+      "date": "2026-10-24",
+      "description": "Skyline Card Plan",
+      "amount": "-124.50",
+      "memo": "Metal plan",
+      "kind": "no_rule",
+      "question": "What category should Skyline Card Plan (124.50 GBP) go to? The feed suggests Software & apps, but no rule backs it."
+    },
+    {
+      "run": 1,
+      "line_id": "B033",
+      "date": "2026-10-26",
+      "description": "BrightHire",
+      "amount": "-3200.00",
+      "memo": "Placement fee",
+      "kind": "no_rule",
+      "question": "What is BrightHire (3200.00 GBP, memo 'Placement fee') and which category should it go to?"
+    },
+    {
+      "run": 1,
+      "line_id": "B022",
+      "date": "2026-10-29",
+      "description": "PayrollCo",
+      "amount": "-7657.48",
+      "memo": "US payroll 16-31 Oct",
+      "kind": "payroll_timing",
+      "question": "The journal for 'US payroll 16-31 Oct' is not booked yet. Leave this parked and match it once the journal is in?"
+    },
+    {
+      "run": 2,
+      "line_id": "C011",
+      "date": "2026-11-16",
+      "description": "Oakline Furniture",
+      "amount": "-89.00",
+      "memo": "",
+      "kind": "no_rule",
+      "question": "What is Oakline Furniture (89.00 GBP, memo '') and which category should it go to?"
+    },
+    {
+      "run": 2,
+      "line_id": "C012",
+      "date": "2026-11-17",
+      "description": "Transaction",
+      "amount": "-126.00",
+      "memo": "",
+      "kind": "stale_rule",
+      "question": "DR-1.2 says the 126.00 GBP 'Transaction' is Namefold, billed quarterly, but it is back after 32 days. Is it still Namefold, and has the billing changed?"
+    },
+    {
+      "run": 2,
+      "line_id": "C013",
+      "date": "2026-11-18",
+      "description": "Transaction",
+      "amount": "-640.00",
+      "memo": "",
+      "kind": "unknown_payee",
+      "question": "Who was this 640.00 GBP 'Transaction' on 2026-11-18 paid to, and what was it for?"
+    },
+    {
+      "run": 2,
+      "line_id": "C014",
+      "date": "2026-11-19",
+      "description": "Sent money to L. Varga",
+      "amount": "-19.80",
+      "memo": "TR-2291044",
+      "kind": "register_mismatch",
+      "question": "Is this the payment for REIMB-5? If so, the register needs updating with the date and ref before it can be posted."
+    }
+  ],
+  "proposals": [
+    {
+      "id": "P-2.1",
+      "run": 2,
+      "type": "suspend",
+      "target": "DR-1.2",
+      "why": "DR-1.2 was contradicted by C012. Suspend it until you answer, so it cannot be applied to a later line by mistake.",
+      "status": "pending"
+    },
+    {
+      "id": "P-2.2",
+      "run": 2,
+      "type": "confirm",
+      "target": "DR-1.1",
+      "why": "DR-1.1 was applied for the first time to C004. Confirm it worked as you meant, and it stops being flagged for a glance.",
+      "status": "pending"
+    },
+    {
+      "id": "P-2.3",
+      "run": 2,
+      "type": "confirm",
+      "target": "DR-1.3",
+      "why": "DR-1.3 was applied for the first time to C005. Confirm it worked as you meant, and it stops being flagged for a glance.",
+      "status": "pending"
+    },
+    {
+      "id": "P-2.4",
+      "run": 2,
+      "type": "confirm",
+      "target": "DR-1.4",
+      "why": "DR-1.4 was applied for the first time to C006. Confirm it worked as you meant, and it stops being flagged for a glance.",
+      "status": "pending"
+    }
+  ]
+}

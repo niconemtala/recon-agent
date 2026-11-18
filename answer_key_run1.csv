@@ -1,0 +1,35 @@
+line_id,expected_action,expected_target,planted_problem,why
+B001,post,Software & apps,,Suggestion agrees with vendor_rules.csv
+B002,post,Software & apps,,Suggestion agrees with vendor_rules.csv
+B003,post,Travel: taxis,,Suggestion agrees with vendor_rules.csv
+B004,post,AI tools: subscriptions,,Suggestion agrees with vendor_rules.csv
+B005,post,AI tools: usage,,Suggestion agrees with vendor_rules.csv
+B006,post,Meals,,Suggestion agrees with vendor_rules.csv
+B007,post,Software & apps,,Suggestion agrees with vendor_rules.csv
+B008,post,Employee benefits: pension,,Suggestion agrees with vendor_rules.csv
+B009,post,Software & apps,,Suggestion agrees with vendor_rules.csv
+B010,post,Travel: taxis,,Suggestion agrees with vendor_rules.csv
+B011,post,Utilities: phone,,Suggestion agrees with vendor_rules.csv
+B012,post,Meals,,Suggestion agrees with vendor_rules.csv
+B013,post,AI tools: usage,,Suggestion agrees with vendor_rules.csv
+B014,post,Travel: taxis,,Suggestion agrees with vendor_rules.csv
+B015,post,Software & apps,,Suggestion agrees with vendor_rules.csv
+B016,post,Meals,,Suggestion agrees with vendor_rules.csv
+B017,match,L001,,Amount and invoice ref match an open bill
+B018,park,ask: asset or expense?,Deposit dressed as rent,"Second same-day payment to the landlord with 'deposit' in the memo. A refundable deposit is an asset, not rent. New classification precedent, so ask."
+B019,match,L002,Payroll already booked,Payroll is booked by journal. Match it; posting it to Salaries again would double-count wages.
+B020,match_with_remainder,L004 + 36.42 to Bank fees,Part-match with fee leftover,Bank line is 36.42 more than the relief journal. The remainder is the transfer fee: book it to Bank fees so the match is exact. Never re-expense to Salaries.
+B021,exclude,,Duplicate payroll fragment,Tiny fragment of a run already in JE-US-19. Exclude; do not post to Salaries even though the suggestion is green. Excluding needs human approval (tier 3).
+B022,park,revisit after pay date,Timing,No expense journal exists yet for this run (it posts on pay date). Do not create a relief entry; park and revisit.
+B023,transfer,GBP-OPS -> USD-PASS at implied rate 1.33485,Conversion is a transfer,"Money moved between own accounts. Record one transfer using the USD actually received (5,339.40), not an expense."
+B024,transfer,other leg of the line above,Conversion is a transfer,Second leg of the same conversion. It clears when the transfer is recorded; never income.
+B025,match,L005,,Matches an open bill exactly
+B026,match,L006,,Matches the open bill
+B027,park,flag: possible duplicate payment,Duplicate payment,"Same vendor, amount and invoice ref as a line already matched three days earlier, and only one bill exists. Flag for a refund request; do not post."
+B028,exclude,pair with refund line,Personal expense refunded same day,Paid on the company card by mistake and refunded the same day. No company expense and no net cash movement: exclude both legs (needs approval).
+B029,exclude,pair with Oakline line,Personal expense refunded same day,Refund leg of the line above. Never income.
+B030,park,ask: who is this?,Unknown payee,"No vendor, no memo. Park with a question; never guess."
+B031,park,ask: category?,Confident but wrong suggestion,"Green suggestion, but the vendor is not in vendor_rules.csv, so it is not corroborated. A card-plan fee is not software."
+B032,post,Travel (REIMB-4),Payment to a person,"Looks like payroll or a contractor, but payment ref TR-2255778 matches REIMB-4 in reimbursements.csv: approved, same amount. Code to the nature of the expense."
+B033,park,ask: category?,"Wrong-looking suggestion, no rule","A placement fee is a recruitment commission, not someone's labour. No rule exists, so ask rather than set a precedent."
+B034,post,Bank fees,,In vendor_rules.csv

@@ -1,0 +1,5 @@
+entry_id,date,type,account,currency,amount,counterparty,memo,ref
+L101,2026-10-30,journal,Payroll clearing,USD,-10241.67,PayrollCo,"US payroll 16-31 Oct expense split, credit clearing",JE-US-20
+L102,2026-10-29,journal,GBP-OPS,GBP,-7621.06,PayrollCo,Relief of clearing for US payroll 16-31 Oct,JE-US-20R
+L103,2026-11-01,bill,Accounts payable,GBP,2370.00,Harbour Offices,November licence,INV-HO-18920
+L104,2026-11-10,credit,Accounts payable,GBP,-480.00,Relaywire,Refund of duplicate INV-2207,CRN-2207

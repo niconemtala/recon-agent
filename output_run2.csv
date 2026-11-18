@@ -1,0 +1,17 @@
+line_id,action,category,ledger_entry_id,remainder,remainder_category,needs_approval,pair_line_id,rule_id,first_use,reason,question,written_by
+C001,match_with_remainder,,L102,36.42,Bank fees,,,,,"bank 7657.48 [read] vs journal JE-US-20R 7621.06 [read]: 36.42 [derived] over, booked to Bank fees so the match is exact (follow-up of B022, parked in run 1: now resolved)",,rules
+C002,post,Software & apps,,,,,,,,vendor Cloudnote [read] agrees with vendor rule -> Software & apps,,rules
+C003,match,,L103,,,,,,,amount 2370.00 GBP and ref INV-HO-18920 both agree [read],,rules
+C004,post,Rent deposit (asset),,,,,,DR-1.1,yes,stored decision DR-1.1 (Harbour Offices lines with 'deposit' in memo): human said 'Refundable deposit is an asset' -> Rent deposit (asset) [first use: tier 2],,rules
+C005,post,Memberships & subscriptions,,,,,,DR-1.3,yes,stored decision DR-1.3 (Skyline Card Plan): human said 'Card-plan fee' -> Memberships & subscriptions [first use: tier 2],,rules
+C006,post,Recruiting: agency commissions,,,,,,DR-1.4,yes,stored decision DR-1.4 (BrightHire): human said 'Recruitment agency' -> Recruiting: agency commissions [first use: tier 2],,rules
+C007,match,,L104,,,,,,,"amount 480.00 GBP and counterparty Relaywire agree, 0 day(s) apart [read] (follow-up of B027, parked in run 1: now resolved)",,rules
+C008,exclude,,,,,,,SA-1.1,,"0.44 USD [read] is a fragment of a run already booked in JE-US-20, JE-US-20R [read]; not a separate payment; standing approval SA-1.1 covers PayrollCo fragments under 1.00",,rules
+C009,transfer,,,,,,C010,,,"leg 1 of C009/C010: conversion 3800.00 GBP [read] -> 5073.76 USD [read] between own accounts, implied rate 1.335200 [derived]",,rules
+C010,transfer,,,,,,C009,,,"leg 2 of C009/C010: conversion 3800.00 GBP [read] -> 5073.76 USD [read] between own accounts, implied rate 1.335200 [derived]",,rules
+C011,park,,,,,,,,,"no vendor rule, ledger entry or decision covers Oakline Furniture","What is Oakline Furniture (89.00 GBP, memo '') and which category should it go to?",rules
+C012,park,,,,,,,DR-1.2,,"stored decision DR-1.2 says this is Namefold, billed quarterly [read], but the last charge was 2026-10-16 [read] and this one came 32 days [derived] later, against about 91 expected. The rule does not fit, so it was not applied.","DR-1.2 says the 126.00 GBP 'Transaction' is Namefold, billed quarterly, but it is back after 32 days. Is it still Namefold, and has the billing changed?",rules
+C013,park,,,,,,,,,unknown payee: description is only 'Transaction' and there is no ref,"Who was this 640.00 GBP 'Transaction' on 2026-11-18 paid to, and what was it for?",rules
+C014,park,,,,,,,,,"amount and name match REIMB-5 [read], but the register says paid=no, ref=''. Register and bank disagree.","Is this the payment for REIMB-5? If so, the register needs updating with the date and ref before it can be posted.",rules
+C015,post,AI tools: subscriptions,,,,,,,,vendor ModelForge [read] agrees with vendor rule -> AI tools: subscriptions,,rules
+C016,post,Employee benefits: pension,,,,,,,,vendor PensionTrust [read] agrees with vendor rule -> Employee benefits: pension,,rules
