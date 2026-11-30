@@ -1,0 +1,75 @@
+# recon-agent
+
+A month-end bank reconciliation agent that posts only what it can prove, asks about the rest, and remembers the answers.
+
+This is a rebuild, on synthetic data, of an agent I designed with our CTO and ran in production as the first non-founder hire at a venture-backed startup in 2026. It was one of the AI-native workflows that took our month-end close from ten days to four, and the team still runs it. Every company, vendor, amount and reference in this repo is invented.
+
+## The problem
+
+Bank feeds suggest a category for every line, and they are confidently wrong often enough to matter. Payroll already booked by journal gets expensed twice, a deposit gets booked as rent, a personal purchase refunded the same day lands in the P&L. Checking every line by hand takes days. Letting a model post on its own judgement leaves books nobody can audit.
+
+## How it works
+
+Code makes every money decision. Claude only writes the reason and the question for lines the code will not decide. A person approves.
+
+```mermaid
+flowchart LR
+    A[Bank feed + ledger] --> B[Matcher: already in the books?]
+    B --> C[Rules: transfers, refunds, payroll, duplicates, reimbursements, vendor rules]
+    C -->|clear| D[Books: apply, then check the balance after every action]
+    C -->|not clear| E[Park: Claude writes the reason and the question]
+    D --> F[Two-minute report + scorecard]
+    E --> F
+    F --> G[Human answers]
+    G --> H[Learning log: decisions, traps, standing approvals]
+    H -->|read first on the next run| B
+```
+
+Three layers, kept apart on purpose:
+
+- **Harness** (`agent.py`): the procedure and the rules. No domain knowledge.
+- **Playbook** (`vendor_rules.csv` and the rules in `rules.py`): what is true about these books.
+- **Learning log** (`learning_log.json`): what the human has already decided, read first on every run.
+
+## Results
+
+Two runs, scored against answer keys the agent never reads.
+
+| | Run 1 (October) | Run 2 (November) |
+|---|---|---|
+| Bank lines | 34 | 16 |
+| Correct against the answer key | 34 / 34 | 16 / 16 |
+| Posted / matched / transfer legs | 18 / 5 / 2 | 6 / 3 / 2 |
+| Excluded (with approval) | 3 | 1 |
+| Parked with a question | 6 | 4 |
+| Repeat questions | 0 | 0 |
+| Answered from memory | 0 | 4 |
+| Stale decisions caught | 0 | 1 |
+| Balance checks passed | 24 / 24 | 11 / 11 |
+
+**Run 1** parks what it cannot prove: a deposit that looks like rent, a duplicate payment, an unknown payee, a green feed suggestion with no rule behind it. The human's answers are in `human_decisions_after_run1.csv` and become learning-log entries.
+
+**Run 2** handles those patterns without asking again. It also catches its own stale memory: a charge it had learned was billed quarterly came back after 32 days, so it flagged the contradiction instead of applying the rule. And when a reimbursement matched on amount but the register said unpaid, it flagged the register rather than posting.
+
+Full reports: [`report_run1.md`](report_run1.md), [`report_run2.md`](report_run2.md). Self-reviews: [`self_review_run1.md`](self_review_run1.md), [`self_review_run2.md`](self_review_run2.md).
+
+## What it will not do
+
+- Post on a model's judgement
+- Exclude a line without a human yes
+- Re-expense payroll or transfers, whatever the feed suggests
+- Delete a transaction or guess a figure
+- Carry on after a balance check fails
+
+## Run it
+
+Needs Python 3. `ANTHROPIC_API_KEY` is optional: without it, parked lines keep a template reason and question, which is how the committed reports were produced.
+
+```
+python3 agent.py                      # run 1, diagnose only (changes nothing)
+python3 agent.py 1 --mode change      # run 1, apply what needs no human
+python3 learn.py human_decisions_after_run1.csv --after-run 1
+python3 agent.py 2 --mode change      # run 2, using what it learned
+```
+
+The build spec, including every problem planted in the data, is in [`SPEC.md`](SPEC.md).
