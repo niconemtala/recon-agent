@@ -1,8 +1,10 @@
 # recon-agent
 
+[![eval](https://github.com/niconemtala/recon-agent/actions/workflows/eval.yml/badge.svg)](https://github.com/niconemtala/recon-agent/actions/workflows/eval.yml)
+
 A month-end bank reconciliation agent that posts only what it can prove, asks about the rest, and remembers the answers.
 
-This is a rebuild, on synthetic data, of an agent I designed with our CTO and ran in production as the first non-founder hire at a venture-backed startup in 2026. It was one of the AI-native workflows that took our month-end close from ten days to four, and the team still runs it. Every company, vendor, amount and reference in this repo is invented.
+This is a rebuild, on synthetic data, of an agent I designed, built and ran in production as the first non-founder hire at a venture-backed startup in 2026. It was one of the AI-native workflows that took our month-end close from ten days to four, and the team still runs it. Every company, vendor, amount and reference in this repo is invented.
 
 ## The problem
 
@@ -63,7 +65,15 @@ Full reports: [`report_run1.md`](report_run1.md), [`report_run2.md`](report_run2
 
 ## Run it
 
-Needs Python 3. `ANTHROPIC_API_KEY` is optional: without it, parked lines keep a template reason and question, which is how the committed reports were produced.
+Needs Python 3, nothing to install. Check everything in one command:
+
+```
+python3 eval.py
+```
+
+It copies the repo to a temp folder, wipes the agent's memory, runs both months, loads the human's answers in between, and fails unless every line matches the answer key and every balance check holds. `python3 -m unittest discover -s tests` breaks the controls on purpose: a wrong fee, an entry out by 1p, an answer it can't read. Both run on every push.
+
+To step through it yourself:
 
 ```
 python3 agent.py                      # run 1, diagnose only (changes nothing)
@@ -71,5 +81,7 @@ python3 agent.py 1 --mode change      # run 1, apply what needs no human
 python3 learn.py human_decisions_after_run1.csv --after-run 1
 python3 agent.py 2 --mode change      # run 2, using what it learned
 ```
+
+`ANTHROPIC_API_KEY` is optional: without it, parked lines keep a template reason and question, which is how the committed reports were produced. The eval always runs without it, so the result is the same every time.
 
 The build spec, including every problem planted in the data, is in [`SPEC.md`](SPEC.md).
