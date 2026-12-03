@@ -73,6 +73,15 @@ It's evidence, not an answer. The action is fixed before the archivist is asked,
 
 Only the payroll run (B022) has no paperwork, and the report says so. Full reports: [run 1](examples/with_archivist/report_run1.md), [run 2](examples/with_archivist/report_run2.md). With `ARCHIVIST_MCP` unset, nothing changes, so the eval and CI run as before.
 
+### And the archivist asks this agent
+
+`recon_mcp.py` is this agent's own MCP server, so the conversation runs both ways. It has two tools:
+
+- `find_payment(amount, currency, around, reference)`: the bank lines that could have paid a bill, each with this agent's decision about it. The archivist uses it to mark every filed bill paid, paid twice, refunded or unpaid. On the mock data, that flags INV-2207 as paid twice, from the invoice's side this time, and finds three invoices with no payment.
+- `list_decisions()`: the decision register. When the person tells this agent "it is Namefold, the domain registrar", the archivist reads it and files Namefold's invoices without asking again.
+
+Read-only: nothing the archivist asks changes the books or the learning log.
+
 ## What it will not do
 
 - Post on a model's judgement

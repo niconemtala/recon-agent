@@ -123,3 +123,24 @@ class ArchivistLink(unittest.TestCase):
             del os.environ["ARCHIVIST_MCP"]
         self.assertEqual(docs, {})
         self.assertIn("could not start", note)
+
+
+class ReconServer(unittest.TestCase):
+    """recon_mcp.py: what the archivist sees when it asks this agent."""
+
+    def test_find_payment_and_decisions(self):
+        import json
+        msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+                {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "find_payment", "arguments": {
+                    "amount": 480, "currency": "GBP", "around": "2026-10-01", "reference": "INV-2207"}}},
+                {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "list_decisions",
+                                                                               "arguments": {}}}]
+        p = subprocess.run([sys.executable, str(ROOT / "recon_mcp.py")], input="\n".join(json.dumps(m) for m in msgs),
+                           capture_output=True, text=True, timeout=30)
+        replies = [json.loads(l) for l in p.stdout.splitlines()]
+        pays = replies[1]["result"]["structuredContent"]["payments"]
+        self.assertEqual([x["line_id"] for x in pays[:2]], ["B026", "B027"])   # both quote INV-2207
+        self.assertTrue(all(x["mentions_reference"] for x in pays[:2]))
+        self.assertTrue(replies[1]["result"]["structuredContent"]["feed_ends"])
+        decisions = replies[2]["result"]["structuredContent"]["decisions"]
+        self.assertIn("Namefold", [d["alias"] for d in decisions])
