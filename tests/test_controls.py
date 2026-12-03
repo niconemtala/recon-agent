@@ -81,3 +81,45 @@ class Memory(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArchivistLink(unittest.TestCase):
+    """Asking the archivist adds evidence under a question and never changes an action."""
+
+    def _ctx(self):
+        class Ctx:
+            bank = [bank_line("-126.00", "B030"), bank_line("-7657.48", "B022"), bank_line("-5.00", "B001")]
+        return Ctx()
+
+    def test_paperwork_found_and_not_found(self):
+        import os
+        from archivist_client import paperwork
+        os.environ["ARCHIVIST_MCP"] = f"{sys.executable} {ROOT / 'tests' / 'fake_archivist.py'}"
+        try:
+            docs, note = paperwork(self._ctx(), {"B030", "B022"})
+        finally:
+            del os.environ["ARCHIVIST_MCP"]
+        self.assertIn("NF-0412 from Namefold", docs["B030"][0])
+        self.assertIn("[read]", docs["B030"][0])
+        self.assertIn("nothing filed", docs["B022"][0])
+        self.assertNotIn("B001", docs)  # only parked lines are asked about
+        self.assertIn("paperwork found for 1", note)
+
+    def test_off_when_not_configured(self):
+        import os
+        from archivist_client import paperwork
+        os.environ.pop("ARCHIVIST_MCP", None)
+        docs, note = paperwork(self._ctx(), {"B030"})
+        self.assertEqual(docs, {})
+        self.assertIn("not connected", note)
+
+    def test_a_broken_command_does_not_stop_the_run(self):
+        import os
+        from archivist_client import paperwork
+        os.environ["ARCHIVIST_MCP"] = "/no/such/archivist serve-mcp"
+        try:
+            docs, note = paperwork(self._ctx(), {"B030"})
+        finally:
+            del os.environ["ARCHIVIST_MCP"]
+        self.assertEqual(docs, {})
+        self.assertIn("could not start", note)
