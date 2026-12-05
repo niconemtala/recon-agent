@@ -81,3 +81,66 @@ class Memory(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ArchivistLink(unittest.TestCase):
+    """Asking the archivist adds evidence under a question and never changes an action."""
+
+    def _ctx(self):
+        class Ctx:
+            bank = [bank_line("-126.00", "B030"), bank_line("-7657.48", "B022"), bank_line("-5.00", "B001")]
+        return Ctx()
+
+    def test_paperwork_found_and_not_found(self):
+        import os
+        from archivist_client import paperwork
+        os.environ["ARCHIVIST_MCP"] = f"{sys.executable} {ROOT / 'tests' / 'fake_archivist.py'}"
+        try:
+            docs, note = paperwork(self._ctx(), {"B030", "B022"})
+        finally:
+            del os.environ["ARCHIVIST_MCP"]
+        self.assertIn("NF-0412 from Namefold", docs["B030"][0])
+        self.assertIn("[read]", docs["B030"][0])
+        self.assertIn("nothing filed", docs["B022"][0])
+        self.assertNotIn("B001", docs)  # only parked lines are asked about
+        self.assertIn("paperwork found for 1", note)
+
+    def test_off_when_not_configured(self):
+        import os
+        from archivist_client import paperwork
+        os.environ.pop("ARCHIVIST_MCP", None)
+        docs, note = paperwork(self._ctx(), {"B030"})
+        self.assertEqual(docs, {})
+        self.assertIn("not connected", note)
+
+    def test_a_broken_command_does_not_stop_the_run(self):
+        import os
+        from archivist_client import paperwork
+        os.environ["ARCHIVIST_MCP"] = "/no/such/archivist serve-mcp"
+        try:
+            docs, note = paperwork(self._ctx(), {"B030"})
+        finally:
+            del os.environ["ARCHIVIST_MCP"]
+        self.assertEqual(docs, {})
+        self.assertIn("could not start", note)
+
+
+class ReconServer(unittest.TestCase):
+    """recon_mcp.py: what the archivist sees when it asks this agent."""
+
+    def test_find_payment_and_decisions(self):
+        import json
+        msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+                {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "find_payment", "arguments": {
+                    "amount": 480, "currency": "GBP", "around": "2026-10-01", "reference": "INV-2207"}}},
+                {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "list_decisions",
+                                                                               "arguments": {}}}]
+        p = subprocess.run([sys.executable, str(ROOT / "recon_mcp.py")], input="\n".join(json.dumps(m) for m in msgs),
+                           capture_output=True, text=True, timeout=30)
+        replies = [json.loads(l) for l in p.stdout.splitlines()]
+        pays = replies[1]["result"]["structuredContent"]["payments"]
+        self.assertEqual([x["line_id"] for x in pays[:2]], ["B026", "B027"])   # both quote INV-2207
+        self.assertTrue(all(x["mentions_reference"] for x in pays[:2]))
+        self.assertTrue(replies[1]["result"]["structuredContent"]["feed_ends"])
+        decisions = replies[2]["result"]["structuredContent"]["decisions"]
+        self.assertIn("Namefold", [d["alias"] for d in decisions])

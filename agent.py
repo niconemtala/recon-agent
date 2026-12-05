@@ -39,6 +39,7 @@ from decimal import Decimal
 
 import learning_log
 from books import Books, DeltaError
+from archivist_client import paperwork
 from evidence import context_lines
 from explainer import explain_parked
 from loader import HERE, load_bank, load_ledger, load_reimbursements, load_vendor_rules
@@ -228,6 +229,13 @@ def run(run_no: int = 1, mode: str = "diagnose", bank_file: str = None, ledger_f
     # Context for everything a human must decide: history, memory, related records.
     context = {b.line_id: context_lines(ctx, log, b.line_id) for b in ctx.bank
                if ctx.decisions[b.line_id].action == "park" or ctx.decisions[b.line_id].needs_approval}
+    # Ask the archivist for the paperwork behind each parked line. Evidence only: actions are fixed above.
+    parked = {k for k, d in ctx.decisions.items() if d.action == "park"}
+    docs, archivist_note = paperwork(ctx, parked)
+    for line_id, lines in docs.items():
+        context[line_id] = lines + context.get(line_id, [])
+    if {k: d.action for k, d in ctx.decisions.items()} != actions_before:
+        sys.exit("STOP: asking the archivist changed an action")
 
     report_path = HERE / f"report_run{run_no}.md"
     write_report(report_path, run_no, mode, ctx.bank, ctx.decisions, change_log, held, stop,
@@ -241,6 +249,7 @@ def run(run_no: int = 1, mode: str = "diagnose", bank_file: str = None, ledger_f
 
     print(f"mode: {mode.upper()}")
     print(f"explainer: {explainer_note}")
+    print(archivist_note)
     if mode == "change":
         print(f"applied {applied} actions (each delta-checked), held {len(held)}")
     print(f"wrote output_run{run_no}.csv, report_run{run_no}.md, self_review_run{run_no}.md, learning_log.json")

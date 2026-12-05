@@ -55,6 +55,33 @@ Two runs, scored against answer keys the agent never reads.
 
 Full reports: [`report_run1.md`](report_run1.md), [`report_run2.md`](report_run2.md). Self-reviews: [`self_review_run1.md`](self_review_run1.md), [`self_review_run2.md`](self_review_run2.md).
 
+## Asking the archivist for paperwork
+
+When a line is parked, the useful answer is usually in a document: the invoice behind an anonymous card payment, the claim behind a transfer to a person. A separate agent, the archivist, files every bill, receipt, statement and claim that arrives by email and serves its index over MCP. If `ARCHIVIST_MCP` is set to the command that starts that server, this agent asks it `find_document(amount, currency, around=bank date)` for every parked line and puts what comes back under the question.
+
+```
+export ARCHIVIST_MCP="python3 ../archivist/archivist.py serve-mcp"
+python3 agent.py 1 --mode change
+```
+
+It's evidence, not an answer. The action is fixed before the archivist is asked, and the run stops if anything changes it. A new classification is still the person's call, but they now answer with the invoice in front of them instead of going to look for it. On the mock data, it finds paperwork for 9 of the 10 lines parked across both months:
+
+- **B030**, £126 "Transaction": Namefold invoice NF-0412, a quarterly domains plan, paid by card.
+- **C012**, the same £126 back after 32 days, which made the stored decision look wrong: invoice NF-0466 shows Namefold moved to monthly billing.
+- **B027**, INV-2207 paid twice: the invoice, and credit note CN-0118 refunding the second payment.
+- **C014**, £19.80 to L. Varga with the register saying unpaid: expense claim REIMB-5, which is the payment.
+
+Only the payroll run (B022) has no paperwork, and the report says so. Full reports: [run 1](examples/with_archivist/report_run1.md), [run 2](examples/with_archivist/report_run2.md). With `ARCHIVIST_MCP` unset, nothing changes, so the eval and CI run as before.
+
+### And the archivist asks this agent
+
+`recon_mcp.py` is this agent's own MCP server, so the conversation runs both ways. It has two tools:
+
+- `find_payment(amount, currency, around, reference)`: the bank lines that could have paid a bill, each with this agent's decision about it. The archivist uses it to mark every filed bill paid, paid twice, refunded or unpaid. On the mock data, that flags INV-2207 as paid twice, from the invoice's side this time, and finds three invoices with no payment.
+- `list_decisions()`: the decision register. When the person tells this agent "it is Namefold, the domain registrar", the archivist reads it and files Namefold's invoices without asking again.
+
+Read-only: nothing the archivist asks changes the books or the learning log.
+
 ## What it will not do
 
 - Post on a model's judgement
